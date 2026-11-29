@@ -72,6 +72,7 @@ def parse_card(car_id, node):
     m_name = re.search(r"(ミニ\S+)\s+((?:クーパー|ワン|ジョン|JCW)\s?\S*)((?:\s+(?:ALL4|\S+ED|\S*エディション|ワンオーナー))*)", head)
     name = " ".join(x.strip() for x in m_name.groups() if x and x.strip()) if m_name else head[:40]
     m_color = re.search(r"ボディカラー\s*([^/／]+?)\s*(?:[/／]|ミッション|年式|$)", text)
+    shaken, sy, sm = parse_shaken(text)
     m_year = re.search(r"(\d{4})年式", text)
     m_km = re.search(r"([\d,]+)km", compact)
     return {
@@ -79,11 +80,37 @@ def parse_card(car_id, node):
         "name": name,
         "code": code,
         "color": m_color.group(1).strip() if m_color else "",
+        "shaken": shaken, "shaken_y": sy, "shaken_m": sm,
         "year": int(m_year.group(1)) if m_year else None,
         "km": int(m_km.group(1).replace(",", "")) if m_km else None,
         "price": price,
         "url": f"{BASE}{car_id}.html",
     }
+
+
+def parse_shaken(text):
+    """「車検 令和10年01月」などを (表示用文字列, 年, 月) に"""
+    m = re.search(r"車検\s*(令和|R)\s*(\d+)\s*[年./]\s*(\d+)", text)
+    if m:
+        y, mo = 2018 + int(m.group(2)), int(m.group(3))
+        return f"{y}年{mo}月", y, mo
+    m = re.search(r"車検\s*(20\d\d)\s*[年./]\s*(\d+)", text)
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        return f"{y}年{mo}月", y, mo
+    m = re.search(r"車検\s*(なし|無し|整備付|整備渡し|受け渡し|[^\s/／]{1,8})", text)
+    return (m.group(1) if m else ""), None, None
+
+
+def shaken_label(c):
+    s = c.get("shaken") or ""
+    if not s:
+        return ""
+    if c.get("shaken_y"):
+        now = datetime.now(JST)
+        months = (c["shaken_y"] - now.year) * 12 + (c["shaken_m"] - now.month)
+        return f"車検{s}（残{months}ヶ月）" if months >= 0 else f"車検{s}（切れ）"
+    return f"車検{s}"
 
 
 def is_target(car):
@@ -154,6 +181,8 @@ def desc(c):
         parts.append(f"{c['year']}年")
     if c.get("km") is not None:
         parts.append(f"{c['km'] / 10000:.1f}万km")
+    if shaken_label(c):
+        parts.append(shaken_label(c))
     return " ".join(parts)
 
 
@@ -177,12 +206,12 @@ def write_status(matches, sold_log, total, now):
         "",
         f"## 現在 {len(matches)} 台（安い順）",
         "",
-        "| 支払総額 | 車名 | 色 | 年式 | 走行 | 掲載確認日 |",
-        "|---|---|---|---|---|---|",
+        "| 支払総額 | 車名 | 色 | 年式 | 走行 | 車検 | 掲載確認日 |",
+        "|---|---|---|---|---|---|---|",
     ]
     for c in sorted(matches.values(), key=lambda c: c["price"]):
         km = f"{c['km'] / 10000:.1f}万km" if c.get("km") is not None else "-"
-        lines.append(f"| {man(c['price'])} | [{c['name']}]({c['url']}) | {c.get('color') or '-'} | {c.get('year') or '-'} | {km} | {c['first_seen']} |")
+        lines.append(f"| {man(c['price'])} | [{c['name']}]({c['url']}) | {c.get('color') or '-'} | {c.get('year') or '-'} | {km} | {shaken_label(c).replace('車検', '') or '-'} | {c['first_seen']} |")
     lines += ["", "## 最近掲載終了した車（売約など）", ""]
     for s in sold_log[:20]:
         lines.append(f"- {s['gone']}：[{desc(s)}]({s['url']}) {man(s['price'])}（{s['first_seen']}〜）")
