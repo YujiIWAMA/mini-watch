@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 常に最新のmainを使う（古い状態から始めない）
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,4 +35,6 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add state.json STATUS.md
           git diff --cached --quiet || git commit -m "在庫チェック $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          # 実行中に他の更新が入っていたら取り込んでから保存
+          git pull --rebase -X theirs origin main
           git push
