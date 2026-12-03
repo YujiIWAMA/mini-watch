@@ -1,5 +1,19 @@
 {
  "matches": {
+  "7193": {
+   "id": "7193",
+   "name": "ミニクラブマン クーパーS",
+   "code": "F54",
+   "color": "ピュアバーガンディ",
+   "shaken": "-",
+   "shaken_y": null,
+   "shaken_m": null,
+   "year": 2017,
+   "km": 65000,
+   "price": 1246000,
+   "url": "https://ir-japan.net/stocks/bmw/7193.html",
+   "first_seen": "2026-11-22"
+  },
   "7646": {
    "id": "7646",
    "name": "ミニクラブマン クーパーS",
@@ -70,20 +84,6 @@
    "url": "https://ir-japan.net/stocks/bmw/7413.html",
    "first_seen": "2026-11-22"
   },
-  "7193": {
-   "id": "7193",
-   "name": "ミニクラブマン クーパーS",
-   "code": "F54",
-   "color": "ピュアバーガンディ",
-   "shaken": "-",
-   "shaken_y": null,
-   "shaken_m": null,
-   "year": 2017,
-   "km": 65000,
-   "price": 1246000,
-   "url": "https://ir-japan.net/stocks/bmw/7193.html",
-   "first_seen": "2026-11-22"
-  },
   "7070": {
    "id": "7070",
    "name": "ミニクラブマン クーパーS",
@@ -100,6 +100,6 @@
   }
  },
  "sold": [],
- "last_total": 281,
- "checked_at": "2026-12-03T03:08+09:00"
+ "last_total": 287,
+ "checked_at": "2026-12-03T21:33+09:00"
 }
