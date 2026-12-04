@@ -52,7 +52,7 @@
    "shaken_m": null,
    "year": 2015,
    "km": 36000,
-   "price": 1695000,
+   "price": 1546000,
    "url": "https://ir-japan.net/stocks/bmw/7630.html",
    "first_seen": "2026-11-22"
   },
@@ -100,6 +100,6 @@
   }
  },
  "sold": [],
- "last_total": 286,
- "checked_at": "2026-12-04T07:04+09:00"
+ "last_total": 290,
+ "checked_at": "2026-12-04T20:30+09:00"
 }
