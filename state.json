@@ -1,5 +1,19 @@
 {
  "matches": {
+  "7728": {
+   "id": "7728",
+   "name": "ミニクラブマン クーパーS",
+   "code": "F54",
+   "color": "チリレッド",
+   "shaken": "2027年6月",
+   "shaken_y": 2027,
+   "shaken_m": 6,
+   "year": 2018,
+   "km": 16000,
+   "price": 1965000,
+   "url": "https://ir-japan.net/stocks/bmw/7728.html",
+   "first_seen": "2026-12-08"
+  },
   "7193": {
    "id": "7193",
    "name": "ミニクラブマン クーパーS",
@@ -100,6 +114,6 @@
   }
  },
  "sold": [],
- "last_total": 275,
- "checked_at": "2026-12-08T08:46+09:00"
+ "last_total": 277,
+ "checked_at": "2026-12-08T17:07+09:00"
 }
