@@ -1,5 +1,19 @@
 {
  "matches": {
+  "7735": {
+   "id": "7735",
+   "name": "ミニクラブマン クーパーS",
+   "code": "F54",
+   "color": "ボルカニックオレンジ",
+   "shaken": "2027年5月",
+   "shaken_y": 2027,
+   "shaken_m": 5,
+   "year": 2018,
+   "km": 56000,
+   "price": 1765000,
+   "url": "https://ir-japan.net/stocks/bmw/7735.html",
+   "first_seen": "2026-12-09"
+  },
   "7728": {
    "id": "7728",
    "name": "ミニクラブマン クーパーS",
@@ -56,20 +70,6 @@
    "url": "https://ir-japan.net/stocks/bmw/7619.html",
    "first_seen": "2026-11-22"
   },
-  "7630": {
-   "id": "7630",
-   "name": "ミニクラブマン クーパーS",
-   "code": "F54",
-   "color": "ペッパーホワイト",
-   "shaken": "-",
-   "shaken_y": null,
-   "shaken_m": null,
-   "year": 2015,
-   "km": 36000,
-   "price": 1546000,
-   "url": "https://ir-japan.net/stocks/bmw/7630.html",
-   "first_seen": "2026-11-22"
-  },
   "7553": {
    "id": "7553",
    "name": "ミニクラブマン クーパーS",
@@ -113,7 +113,23 @@
    "first_seen": "2026-11-22"
   }
  },
- "sold": [],
- "last_total": 278,
- "checked_at": "2026-12-09T06:55+09:00"
+ "sold": [
+  {
+   "id": "7630",
+   "name": "ミニクラブマン クーパーS",
+   "code": "F54",
+   "color": "ペッパーホワイト",
+   "shaken": "-",
+   "shaken_y": null,
+   "shaken_m": null,
+   "year": 2015,
+   "km": 36000,
+   "price": 1546000,
+   "url": "https://ir-japan.net/stocks/bmw/7630.html",
+   "first_seen": "2026-11-22",
+   "gone": "2026-12-09"
+  }
+ ],
+ "last_total": 284,
+ "checked_at": "2026-12-09T16:37+09:00"
 }
