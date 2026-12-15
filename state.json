@@ -61,9 +61,9 @@
    "name": "ミニクラブマン クーパーS",
    "code": "F54",
    "color": "ブレイジングレッド",
-   "shaken": "2027年1月",
-   "shaken_y": 2027,
-   "shaken_m": 1,
+   "shaken": "-",
+   "shaken_y": null,
+   "shaken_m": null,
    "year": 2018,
    "km": 33000,
    "price": 1740000,
@@ -146,5 +146,5 @@
   }
  ],
  "last_total": 279,
- "checked_at": "2026-12-14T19:39+09:00"
+ "checked_at": "2026-12-15T16:35+09:00"
 }
