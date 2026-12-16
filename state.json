@@ -80,7 +80,7 @@
    "shaken_m": 11,
    "year": 2016,
    "km": 54000,
-   "price": 1560000,
+   "price": 1480000,
    "url": "https://ir-japan.net/stocks/bmw/7413.html",
    "first_seen": "2026-11-22"
   },
@@ -108,7 +108,7 @@
    "shaken_m": null,
    "year": 2016,
    "km": 27000,
-   "price": 1599000,
+   "price": 1559000,
    "url": "https://ir-japan.net/stocks/bmw/7070.html",
    "first_seen": "2026-11-22"
   }
@@ -145,6 +145,6 @@
    "gone": "2026-12-09"
   }
  ],
- "last_total": 276,
- "checked_at": "2026-12-16T13:43+09:00"
+ "last_total": 277,
+ "checked_at": "2026-12-16T19:10+09:00"
 }
